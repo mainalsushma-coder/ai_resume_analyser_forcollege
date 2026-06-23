@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Resume Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="badge">✨ AI-powered ATS scoring</div>
+      <h1>AI Resume Analyzer</h1>
+      <p class="subtitle">See how well your resume fits any job in seconds.</p>
+      <button class="btn primary" onclick="showScreen('analyze')">Start Analysis →</button>
+    </div>
+  </section>
+
+  <!-- ANALYZE -->
+  <section id="analyze" class="screen">
+    <header class="topbar">
+      <div class="brand" onclick="showScreen('home')">← Resumind</div>
+      <button class="btn ghost" onclick="loadHistory()">History</button>
+    </header>
+
+    <div class="container">
+      <h2>Analyze your resume</h2>
+      <p class="muted">Paste your resume and a job description. We'll score the match.</p>
+
+      <div class="grid">
+        <div class="card">
+          <label>📄 Your resume</label>
+          <textarea id="resume" placeholder="Paste your resume text here…"></textarea>
+
+          <label>💼 Job description</label>
+          <textarea id="jd" placeholder="Paste the job description here…"></textarea>
+
+          <button class="btn primary block" onclick="analyze()">
+            <span id="btnText">Analyze Resume</span>
+          </button>
+        </div>
+
+        <div class="card" id="resultCard">
+          <div id="empty" class="empty">
+            <div class="empty-icon">🔍</div>
+            <h3>Your results will appear here</h3>
+            <p class="muted">Paste your resume and a job description, then hit Analyze.</p>
+          </div>
+
+          <div id="loading" class="empty hidden">
+            <div class="spinner"></div>
+            <h3>Analyzing your resume…</h3>
+            <p class="muted">Matching keywords and scoring ATS fit.</p>
+          </div>
+
+          <div id="result" class="hidden">
+            <div class="score-wrap">
+              <div class="ring">
+                <svg viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="78" stroke="#eef" stroke-width="12" fill="none"/>
+                  <circle id="ringFg" cx="90" cy="90" r="78" stroke="#5b6cff"
+                          stroke-width="12" fill="none" stroke-linecap="round"
+                          stroke-dasharray="490" stroke-dashoffset="490"
+                          transform="rotate(-90 90 90)"/>
+                </svg>
+                <div class="score-num"><span id="scoreNum">0</span><small>/100</small></div>
+              </div>
+              <div id="scoreLabel" class="pill">—</div>
+            </div>
+
+            <h4>✅ Strengths</h4>
+            <ul id="strengths"></ul>
+            <h4>❌ Missing skills</h4>
+            <ul id="missing"></ul>
+            <h4>💡 Suggestions</h4>
+            <ul id="suggestions"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="history" class="card hidden">
+        <h3>Recent analyses</h3>
+        <ul id="historyList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
